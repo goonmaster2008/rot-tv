@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ROT.TV – der unendliche Brainrot-Feed. Scrollen, Gehirn abgeben.">
+<title>ROT.TV — unendlicher Brainrot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<style>
+:root{--pink:#ff2fd0;--lime:#c8ff00;--bg:#0a0014;--ink:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Comic Sans",ui-rounded,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.bar{position:fixed;inset:0 0 auto;z-index:5;padding:calc(.55rem + env(safe-area-inset-top)) .7rem .9rem;background:linear-gradient(#000c,#0000);pointer-events:none}
+.bar-in{max-width:440px;margin:0 auto;display:flex;align-items:center;gap:.6rem}
+.bar-in>*{pointer-events:auto}
+.brand{font-weight:900;font-size:1.15rem;letter-spacing:.5px;text-shadow:0 0 16px var(--pink)}
+.brand span{color:var(--pink)}
+.rot{margin-left:auto;font-size:.68rem;line-height:1;background:#ffffff14;border:1px solid #ffffff2b;border-radius:999px;padding:.38rem .6rem;white-space:nowrap}
+.rot b{color:var(--lime);font-weight:900}
+.sound{background:var(--lime);color:#12001f;font-weight:900;border-radius:999px;padding:.42rem .7rem;font-size:.72rem;box-shadow:0 0 18px #c8ff0080}
+.sound[aria-pressed="true"]{background:var(--pink);color:#fff;box-shadow:0 0 18px #ff2fd080}
+
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+
+.card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,#57108a,#1b0130 55%,#0a0014)}
+.card:nth-child(2n)::before{background:radial-gradient(120% 80% at 50% 0%,#00505e,#00131a 55%,#0a0014)}
+.card:nth-child(3n)::before{background:radial-gradient(120% 80% at 50% 0%,#5e0022,#1a0008 55%,#0a0014)}
+
+.media{position:relative;height:100%;width:min(100%,56.25dvh);display:flex;background:#000}
+.media video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+@media(min-width:560px){
+  .media{width:min(420px,100%);height:calc(100dvh - 2rem);border-radius:26px;overflow:hidden;box-shadow:0 0 0 2px #ffffff1f,0 40px 90px #000c}
+}
+
+.actions{position:absolute;right:.6rem;bottom:7.6rem;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.like{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:1.7rem;line-height:1;text-shadow:0 2px 10px #000}
+.like span{font-size:.7rem;font-weight:700}
+.like:active{transform:scale(.88)}
+.like.on{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+.cap{position:absolute;inset:auto 0 0;padding:4.5rem 1rem 2.6rem;display:flex;flex-direction:column;gap:.35rem;background:linear-gradient(#0000,#000c 70%);pointer-events:none}
+.cap .emoji{font-size:2.1rem;filter:drop-shadow(0 0 12px var(--pink))}
+.cap p{font-size:clamp(1rem,4vw,1.2rem);font-weight:700;line-height:1.25;text-shadow:0 2px 0 #000,0 0 20px #ff2fd099}
+
+.aura{position:fixed;inset:0;z-index:9;pointer-events:none;display:grid;place-items:center;font-size:5rem;opacity:0}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.7) translateY(-90px)}}
+
+.ticker{position:fixed;inset:auto 0 0;z-index:5;overflow:hidden;background:var(--pink);color:#12001f;font-weight:900;font-size:.68rem;letter-spacing:.5px;padding:.32rem 0;white-space:nowrap;pointer-events:none}
+.ticker span{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+
+@media(prefers-reduced-motion:reduce){
+  .ticker span{animation:none}
+  .like.on{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">ROT<span>.TV</span></div>
+    <div class="rot"><b id="rot">0</b> ZELLEN WEG</div>
+    <button id="sound" class="sound" aria-pressed="false" aria-label="Ton umschalten">🔇 TON</button>
+  </div>
+</header>
+
+<main class="feed" id="feed" aria-label="Brainrot-Feed"></main>
+
+<div class="ticker" aria-hidden="true"><span>SKIBIDI ★ RIZZ ★ SIGMA ★ OHIO ★ GYATT ★ FANUM TAX ★ AURA +9000 ★ KEIN PLAN ★ BUSSIN ★ SKIBIDI ★ RIZZ ★ SIGMA ★ OHIO ★ GYATT ★ FANUM TAX ★ AURA +9000 ★ KEIN PLAN ★ BUSSIN ★ </span></div>
+<div class="aura" id="aura" aria-hidden="true"></div>
+
+<script>
+const CLIPS = [
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",              emoji: "🐰", cap: "BUNNY IST GESIGMAT 🐰💰 und keiner kann ihn stoppen" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",            emoji: "🐘", cap: "ELEFANT DREHT DURCH!!! (nicht echt) 🐘🚨" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",                    emoji: "🐉", cap: "SINTEL HAT AURA +9000 🐉✨" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",              emoji: "🤖", cap: "ROBOTER HAT MEHR AURA ALS DU 🤖💀" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",           emoji: "🔥", cap: "FEUER VS WASSER (wer gewinnt?) 🔥🌊" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",          emoji: "🏃", cap: "ER IST EINFACH WEG GELAUFEN 🏃💨" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",              emoji: "🎉", cap: "FUN IST VERBOTEN ABER ICH MACH ES TROTZDEM 🎉🚫" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",         emoji: "🚗", cap: "JOYRIDE MIT DEM SKIBIDI-GTI 🚗🔊" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",        emoji: "😤", cap: "MELTDOWN LIVE REACTION 😤📉" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4", emoji: "🚙", cap: "SUBARU AUF SCHOTTER = GEHIRN ROT 🚙🪨" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4",       emoji: "🏎️", cap: "GTI-REVIEW OHNE WORTE 🏎️🤐" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",       emoji: "🐂", cap: "BULLRUN FINALE (nicht klicken) 🐂🔥" },
+  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4", emoji: "💸", cap: "1000 EURO FÜR WAS?? 💸😵" }
+];
+
+const feed = document.getElementById("feed");
+const rotEl = document.getElementById("rot");
+const soundBtn = document.getElementById("sound");
+const aura = document.getElementById("aura");
+
+let rot = 0;
+let soundOn = false;
+let active = null;
+
+const fmt = n => n.toLocaleString("de-DE");
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+function burst(char) {
+  aura.textContent = char;
+  aura.style.animation = "none";
+  void aura.offsetWidth;
+  aura.style.animation = "burst .7s ease-out forwards";
+}
+
+function makeCard(clip) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="media">
+      <video playsinline muted loop preload="none"></video>
+      <div class="actions"><button class="like" aria-label="Liken">🤍<span>0</span></button></div>
+      <div class="cap"><div class="emoji">${clip.emoji}</div><p>${clip.cap}</p></div>
+    </div>`;
+
+  const video = card.querySelector("video");
+  const like = card.querySelector(".like");
+  const likeCount = like.querySelector("span");
+  let likes = 0;
+  let liked = false;
+
+  video.dataset.src = clip.src;
+
+  function likeNow() {
+    if (liked) return;
+    liked = true;
+    likes++;
+    likeCount.textContent = fmt(likes);
+    like.firstChild.textContent = "💖";
+    like.classList.remove("on");
+    void like.offsetWidth;
+    like.classList.add("on");
+    rot += 69;
+    rotEl.textContent = fmt(rot);
+    burst("💖");
+  }
+
+  like.addEventListener("click", e => {
+    e.stopPropagation();
+    if (liked) {
+      liked = false;
+      likes--;
+      likeCount.textContent = fmt(likes);
+      like.firstChild.textContent = "🤍";
+    } else likeNow();
+  });
+
+  // Einmal tippen = Play/Pause, zweimal = Like.
+  let lastTap = 0;
+  video.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastTap < 300) {
+      lastTap = 0;
+      likeNow();
+    } else {
+      lastTap = now;
+      setTimeout(() => {
+        if (lastTap === now) video.paused ? video.play().catch(() => {}) : video.pause();
+      }, 300);
+    }
+  });
+
+  const io = new IntersectionObserver(entries => {
+    const seen = entries[0].isIntersecting;
+    if (seen) {
+      if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+      video.muted = !soundOn;
+      video.play().catch(() => {});
+      active = video;
+    } else video.pause();
+  }, { threshold: 0.6 });
+  io.observe(card);
+
+  return card;
+}
+
+let queue = shuffle(CLIPS);
+function addBatch(n) {
+  for (let i = 0; i < n; i++) {
+    if (!queue.length) queue = shuffle(CLIPS);
+    feed.appendChild(makeCard(queue.shift()));
+  }
+}
+
+// Endlos: lädt nach, bevor das letzte Video erreicht ist.
+const loader = new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) return;
+  loader.unobserve(entries[0].target);
+  addBatch(3);
+  loader.observe(feed.lastElementChild);
+}, { rootMargin: "0px 0px 600px 0px" });
+
+addBatch(2);
+loader.observe(feed.lastElementChild);
+
+// Zähler: tickt, solange gescrollt wird.
+setInterval(() => {
+  if (document.hidden) return;
+  if (!active || active.paused) return;
+  rot += 3;
+  rotEl.textContent = fmt(rot);
+}, 1000);
+
+soundBtn.addEventListener("click", () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute("aria-pressed", soundOn);
+  soundBtn.textContent = soundOn ? "🔊 TON" : "🔇 TON";
+  document.querySelectorAll("video").forEach(v => { v.muted = !soundOn; });
+  if (soundOn) burst("🔊");
+});
+
+addEventListener("keydown", e => {
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (!active) return;
+    active.paused ? active.play().catch(() => {}) : active.pause();
+  } else if (e.code === "KeyM") {
+    soundBtn.click();
+  } else if (e.code === "ArrowDown" || e.code === "PageDown") {
+    e.preventDefault();
+    feed.scrollBy({ top: innerHeight, behavior: "smooth" });
+  } else if (e.code === "ArrowUp" || e.code === "PageUp") {
+    e.preventDefault();
+    feed.scrollBy({ top: -innerHeight, behavior: "smooth" });
+  }
+});
+</script>
+</body>
+</html>
