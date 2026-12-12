@@ -29,7 +29,9 @@ python -m http.server 8000
 
 In `index.html` das Array `CLIPS` anpassen: `src` (MP4-URL), `emoji`, `cap` (der Spruch). Mehr ist nicht nötig.
 
-Die mitgelieferten Clips sind öffentliche Sample-Videos von Google (`commondatastorage.googleapis.com`), damit die Seite ohne eigene Dateien läuft.
+Die mitgelieferten Clips sind öffentliche Beispielvideos (Pexels, W3C, MDN, test-videos.co.uk, samplelib) und werden direkt von deren CDN geladen – dadurch läuft die Seite ohne eigene Dateien. Die Quellen können jederzeit verschwinden oder blocken, dann einfach im `CLIPS`-Array austauschen.
+
+> Hinweis: Die Videos sind absichtlich fremdgehostet. Willst du die Seite dauerhaft und offline-fähig, lade eigene MP4s in einen `videos/`-Ordner und passe die Pfade an.
 
 ## Deploy
 

@@ -31,8 +31,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card:nth-child(2n)::before{background:radial-gradient(120% 80% at 50% 0%,#00505e,#00131a 55%,#0a0014)}
 .card:nth-child(3n)::before{background:radial-gradient(120% 80% at 50% 0%,#5e0022,#1a0008 55%,#0a0014)}
 
-.media{position:relative;height:100%;width:min(100%,56.25dvh);display:flex;background:#000}
-.media video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.media{position:relative;height:100%;width:min(100%,56.25dvh);display:flex}
+.media video{width:100%;height:100%;object-fit:cover;display:block}
 @media(min-width:560px){
   .media{width:min(420px,100%);height:calc(100dvh - 2rem);border-radius:26px;overflow:hidden;box-shadow:0 0 0 2px #ffffff1f,0 40px 90px #000c}
 }
@@ -77,19 +77,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>
 const CLIPS = [
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",              emoji: "🐰", cap: "BUNNY IST GESIGMAT 🐰💰 und keiner kann ihn stoppen" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",            emoji: "🐘", cap: "ELEFANT DREHT DURCH!!! (nicht echt) 🐘🚨" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",                    emoji: "🐉", cap: "SINTEL HAT AURA +9000 🐉✨" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",              emoji: "🤖", cap: "ROBOTER HAT MEHR AURA ALS DU 🤖💀" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",           emoji: "🔥", cap: "FEUER VS WASSER (wer gewinnt?) 🔥🌊" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",          emoji: "🏃", cap: "ER IST EINFACH WEG GELAUFEN 🏃💨" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",              emoji: "🎉", cap: "FUN IST VERBOTEN ABER ICH MACH ES TROTZDEM 🎉🚫" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",         emoji: "🚗", cap: "JOYRIDE MIT DEM SKIBIDI-GTI 🚗🔊" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",        emoji: "😤", cap: "MELTDOWN LIVE REACTION 😤📉" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4", emoji: "🚙", cap: "SUBARU AUF SCHOTTER = GEHIRN ROT 🚙🪨" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4",       emoji: "🏎️", cap: "GTI-REVIEW OHNE WORTE 🏎️🤐" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",       emoji: "🐂", cap: "BULLRUN FINALE (nicht klicken) 🐂🔥" },
-  { src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4", emoji: "💸", cap: "1000 EURO FÜR WAS?? 💸😵" }
+  { src: "https://www.w3schools.com/html/mov_bbb.mp4", emoji: "🐰", cap: "BUNNY CLIP IN 144P 😭 SO REAL" },
+  { src: "https://media.w3.org/2010/05/sintel/trailer.mp4", emoji: "🐉", cap: "SINTEL HAT AURA +9000 🐉✨" },
+  { src: "https://media.w3.org/2010/05/bunny/trailer.mp4", emoji: "🐰", cap: "DER BUNNY IST GESIGMAT 🐰💰" },
+  { src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", emoji: "🌸", cap: "BLUME BLÜHT (ICH WEINE) 🌸😭" },
+  { src: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4", emoji: "🐰", cap: "BUNNY NOCHMAL ABER IN HD 🐰🔥" },
+  { src: "https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_2MB.mp4", emoji: "🐉", cap: "DAS DRACHENMÄDCHEN IST SO SIGMA 🐉💀" },
+  { src: "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4", emoji: "🪼", cap: "QUALLE HAT MEHR RIZZ ALS ICH 🪼😵" },
+  { src: "https://samplelib.com/lib/preview/mp4/sample-5s.mp4", emoji: "🧠", cap: "5 SEKUNDEN REINES GEHIRN-ROT 🧠📉" },
+  { src: "https://videos.pexels.com/video-files/855029/855029-hd_1920_1080_30fps.mp4", emoji: "🎥", cap: "WAS FILMT DER UND WARUM BIN ICH HIER 🎥👀" }
 ];
 
 const feed = document.getElementById("feed");
@@ -116,7 +112,7 @@ function makeCard(clip) {
   card.className = "card";
   card.innerHTML = `
     <div class="media">
-      <video playsinline muted loop preload="none"></video>
+      <video playsinline muted loop preload="metadata"></video>
       <div class="actions"><button class="like" aria-label="Liken">🤍<span>0</span></button></div>
       <div class="cap"><div class="emoji">${clip.emoji}</div><p>${clip.cap}</p></div>
     </div>`;
@@ -127,7 +123,7 @@ function makeCard(clip) {
   let likes = 0;
   let liked = false;
 
-  video.dataset.src = clip.src;
+  video.src = clip.src;
 
   function likeNow() {
     if (liked) return;
@@ -171,7 +167,6 @@ function makeCard(clip) {
   const io = new IntersectionObserver(entries => {
     const seen = entries[0].isIntersecting;
     if (seen) {
-      if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
       video.muted = !soundOn;
       video.play().catch(() => {});
       active = video;
